@@ -1,8 +1,8 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { SITE_ORIGIN } from './src/shared/config';
 
-const DEFAULT_SITE_URL = 'https://gudbot.milnacho.com';
 const PLACEHOLDER = /%SITE_URL%/g;
 
 // Fills the public origin into index.html and llms.txt, which need absolute URLs for canonical, Open Graph and links.
@@ -19,7 +19,7 @@ function siteUrl(origin: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const origin = (loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+  const origin = (loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL || SITE_ORIGIN).replace(/\/+$/, '');
   return {
     build: { outDir: 'dist' },
     plugins: [siteUrl(origin)],

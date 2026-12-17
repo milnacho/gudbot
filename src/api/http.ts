@@ -1,3 +1,5 @@
+import { SITE_ORIGIN } from '../shared/config';
+
 export interface Deps {
   fetch: typeof fetch;
   now: () => number;
@@ -22,6 +24,15 @@ export function noindex(res: Response): Response {
   const headers = new Headers(res.headers);
   headers.set('X-Robots-Tag', 'noindex');
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+// The site's first home; preview deployments live on its subdomains and keep working.
+const LEGACY_HOST = 'nxo-gudbot.pages.dev';
+
+export function legacyRedirect(req: Request): Response | null {
+  const url = new URL(req.url);
+  if (url.hostname !== LEGACY_HOST) return null;
+  return Response.redirect(`${SITE_ORIGIN}${url.pathname}${url.search}`, 301);
 }
 
 export function clientIp(req: Request): string {

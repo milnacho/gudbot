@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fail, noindex, readJsonObject } from '../../src/api/http';
+import { fail, legacyRedirect, noindex, readJsonObject } from '../../src/api/http';
 
 function post(body: BodyInit, headers: Record<string, string> = {}): Request {
   return new Request('https://gudbot.test/api/scan/batch', {
@@ -66,5 +66,18 @@ describe('noindex', () => {
     expect(res.headers.get('x-robots-tag')).toBe('noindex');
     expect(res.headers.get('retry-after')).toBe('5');
     expect(await res.text()).toBe('body');
+  });
+});
+
+describe('legacyRedirect', () => {
+  it('sends the old pages.dev host to the site origin, keeping path and query', () => {
+    const res = legacyRedirect(new Request('https://nxo-gudbot.pages.dev/r/abc?lang=es'));
+    expect(res?.status).toBe(301);
+    expect(res?.headers.get('location')).toBe('https://gudbot.milnacho.com/r/abc?lang=es');
+  });
+
+  it('leaves the site origin and preview deployments alone', () => {
+    expect(legacyRedirect(new Request('https://gudbot.milnacho.com/'))).toBeNull();
+    expect(legacyRedirect(new Request('https://2ca7d56.nxo-gudbot.pages.dev/'))).toBeNull();
   });
 });

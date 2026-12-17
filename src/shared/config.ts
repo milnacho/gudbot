@@ -15,7 +15,8 @@ export const MAX_BUNDLES = 3;
 export const MAX_BACKEND_NAMES = 15;
 // Site owners allowlist the bot by this prefix, so it must not change between versions.
 export const USER_AGENT_MARK = 'gudbot/';
-export const USER_AGENT = `${USER_AGENT_MARK}1.0 (+https://gudbot.milnacho.com)`;
+export const SITE_ORIGIN = 'https://gudbot.milnacho.com';
+export const USER_AGENT = `${USER_AGENT_MARK}1.0 (+${SITE_ORIGIN})`;
 export const HOME_LIMIT = 65536;
 export const MAX_PATH_LENGTH = 512;
 export const REPORT_TTL_S = 30 * 86400;
