@@ -1,6 +1,6 @@
 # GudBot
 
-Send a good bot before the bad ones arrive. Paste a domain at **https://nxo-gudbot.pages.dev** and GudBot looks at
+Send a good bot before the bad ones arrive. Paste a domain at **https://gudbot.milnacho.com** and GudBot looks at
 the site the way an attacker's crawler would, then tells you what it found and how to close each finding, in Spanish
 or English.
 

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-const DEFAULT_SITE_URL = 'https://nxo-gudbot.pages.dev';
+const DEFAULT_SITE_URL = 'https://gudbot.milnacho.com';
 const PLACEHOLDER = /%SITE_URL%/g;
 
 // Fills the public origin into index.html and llms.txt, which need absolute URLs for canonical, Open Graph and links.
